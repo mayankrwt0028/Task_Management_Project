@@ -12,6 +12,11 @@ const inputAddTask = document.getElementById("input-add-task");
 const addButton = document.getElementById("addbutton");
 const deleteBtn = document.getElementById('deleteBtn');
 
+const nameValid =document.getElementById("name-valid");
+const descriptionValid = document.getElementById("desciption-valid");
+const taskValid = document.getElementById("task-valid")
+
+
 let currentProjectIndex = null;
 let currentTaskIndex = null;
 let isEdit = false;
@@ -42,6 +47,8 @@ nameProject.innerHTML = "";
  li.textContent = item.projectName;
     li.addEventListener("click", () => {
 currentProjectIndex = index;
+console.log(index);
+
 displayDetail(index);
       downSection.style.display = "block";
       deleteBtn.style.display ="block"
@@ -57,6 +64,7 @@ document.addEventListener("DOMContentLoaded", displayProjects);
 
 
 function displayDetail(index) {
+  console.log(typeof index);
   const projectData = localStorage.getItem("Project");
  if (!projectData) return;
    const projects = JSON.parse(projectData);
@@ -108,16 +116,7 @@ ul.appendChild(completeTask)
   currentTaskIndex = taskIndex;
   isEdit = true;
   addButton.textContent ="Save Edit"
-// const editData = localStorage.getItem("Project")
-// const resultEdit = JSON.parse(editData);
-// const itemInd = resultEdit[index];
-// // console.log(itemInd)
-// item.tasks.forEach((task,taskIndex)=>{
-//   inputAddTask.value = task;
-//   currentTaskIndex = taskIndex;
-// })
-// inputAddTask.value = itemInd.tasks;
-// console.log(itemInd.tasks)
+
 })
 completeTask.addEventListener("click", () => {
   const projects =
@@ -172,9 +171,7 @@ const projects = JSON.parse(localStorage.getItem("Project")) || [];
 
 // projects[currentProjectIndex].tasks.push(taskValue);
 if(currentTaskIndex !==null && isEdit){
-projects[currentProjectIndex]
-  .tasks[currentTaskIndex]
-  .text = taskValue;
+projects[currentProjectIndex].tasks[currentTaskIndex].text = taskValue;
  isEdit = false;
 
 currentTaskIndex =null;
@@ -190,16 +187,38 @@ localStorage.setItem("Project",JSON.stringify(projects) );
 inputAddTask.value = "";
 });
 openBtn.addEventListener("click", () => {
+  
+
+
   popupOverlay.style.display = "block";
 });
 
 closeBtn.addEventListener("click", () => {
+
+
+
   const projectName = inputOne.value.trim();
   const description = inputTwo.value.trim();
   const firstTask = inputThree.value.trim();
- if (!projectName) {
-    return;
-  }
+
+nameValid.textContent ="";
+descriptionValid.textContent = "";
+taskValid.textContent = "";
+let isValid = true;
+if(projectName === ""){
+  nameValid.textContent ="Please Enter the Task"
+  isValid = false;
+}else if(description===""){
+  descriptionValid.textContent ="Please write description"
+  isValid=false;
+}else if(firstTask===""){
+  taskValid.textContent ="Please Enter Your first task"
+  isValid=false;
+}
+if (!isValid) {
+  return;
+}
+
 const userData = {
     projectName,
     description,
